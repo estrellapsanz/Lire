@@ -1,0 +1,16 @@
+<aside class="side-nav">
+  <mat-nav-list>
+    @for (item of menuService.currentItems(); track item.id) {
+      <a
+        mat-list-item
+        [routerLink]="item.url"
+        routerLinkActive="active-link"
+        [class.divider-above]="item.divider"
+      >
+        <span matListItemTitle>{{ item.label }}</span>
+      </a>
+    } @empty {
+      <p class="empty-section">Sin elementos</p>
+    }
+  </mat-nav-list>
+</aside>

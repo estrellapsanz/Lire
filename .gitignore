@@ -1,0 +1,16 @@
+# Maven
+target/
+
+# Angular / Node
+libroestupefacientes-front/node_modules/
+libroestupefacientes-front/dist/
+libroestupefacientes-front/.angular/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Sistema
+.DS_Store
+Thumbs.db

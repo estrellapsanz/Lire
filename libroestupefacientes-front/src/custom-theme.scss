@@ -1,0 +1,41 @@
+// =============================================================================
+// TEMA PRINCIPAL — Angular Material M3
+// =============================================================================
+@use '@angular/material' as mat;
+@use 'styles/variables' as vars;
+
+// Azules embebidos se conservan; el token principal es corporativo exacto
+// para poder controlar color primario global con el valor de variables.
+html {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: vars.$font-family-base,
+      density: 0,
+    )
+  );
+
+  --mat-sys-primary: #{vars.$color-primary};
+  --mat-toolbar-container-background-color: #{vars.$color-primary};
+  --mat-toolbar-container-text-color: #ffffff;
+  --mat-sys-primary-container: #{vars.$color-primary-light};
+
+  --color-primary-dark: #{vars.$color-primary-dark};
+  --color-primary-light: #{vars.$color-primary-light};
+  --color-accent: #{vars.$color-accent};
+  --color-warn: #{vars.$color-warn};
+  --color-surface: #{vars.$color-surface};
+  --color-on-surface: #{vars.$color-on-surface};
+  //--color-background: #{vars.$color-background};
+}
+
+body {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+}

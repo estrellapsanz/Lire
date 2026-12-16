@@ -1,0 +1,54 @@
+.side-nav {
+  // Mas estrecho que en samur-front porque aqui las etiquetas son cortas.
+  width: clamp(200px, 16vw, 260px);
+  flex-shrink: 0;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  background-color: var(--mat-sys-surface-container-low);
+  overflow-y: auto;
+  height: 100%;
+  --mdc-list-list-item-label-text-color: var(--mat-sys-on-surface, #1a1a2e);
+  --mdc-list-list-item-leading-icon-color: var(--mat-sys-on-surface-variant, #1a1a2e);
+
+  .empty-section {
+    padding: 24px 16px;
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  mat-nav-list {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  a[mat-list-item] {
+    border-radius: 0;
+    height: auto;
+    min-height: 48px;
+    color: var(--mat-sys-on-surface);
+    text-decoration: none;
+
+    &.divider-above {
+      border-top: 1px solid var(--mat-sys-outline-variant);
+      margin-top: 8px;
+    }
+  }
+
+  // Permite texto largo sin truncar y garantiza el color independientemente
+  // de cuándo inicialice MDC.
+  ::ng-deep .mdc-list-item__primary-text {
+    white-space: normal !important;
+    line-height: 1.4;
+    color: var(--mat-sys-on-surface, #1a1a2e) !important;
+  }
+
+  a.active-link {
+    background-color: var(--mat-sys-secondary-container);
+    color: var(--mat-sys-on-secondary-container);
+
+    mat-icon {
+      color: var(--mat-sys-on-secondary-container);
+    }
+  }
+}

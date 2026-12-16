@@ -1,0 +1,64 @@
+// =============================================================================
+// _typography.scss
+// =============================================================================
+// Escala tipográfica global. Material M3 gestiona la tipografía de sus
+// componentes internamente; este fichero cubre el resto de la app.
+// =============================================================================
+
+@use 'variables' as vars;
+
+// ── Elementos base ────────────────────────────────────────────────────────────
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--mat-sys-primary);
+  margin: 0 0 vars.$space-4;
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+h2 {
+  font-size: 1.5rem;
+}
+h3 {
+  font-size: 1.25rem;
+}
+h4 {
+  font-size: 1.125rem;
+}
+h5,
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0 0 vars.$space-4;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--mat-sys-primary-container);
+    text-decoration: underline;
+  }
+}
+
+strong {
+  font-weight: 700;
+}
+
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}

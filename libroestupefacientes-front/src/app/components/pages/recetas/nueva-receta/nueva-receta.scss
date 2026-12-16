@@ -1,0 +1,102 @@
+// =============================================================================
+// nueva-receta.scss
+// =============================================================================
+@use '../../../../../styles/variables' as vars;
+
+:host {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pagina {
+  padding: vars.$space-4;
+}
+
+// Ocupa todo el ancho disponible, sin tope.
+mat-card {
+  padding: vars.$space-4;
+}
+
+h2 {
+  margin: 0 0 vars.$space-4;
+}
+
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: vars.$space-2;
+  margin-bottom: vars.$space-5;
+  padding: vars.$space-3 vars.$space-4;
+  border: 1px solid vars.$color-primary;
+  border-left-width: 4px;
+  border-radius: vars.$border-radius-sm;
+  background-color: vars.$color-accent;
+  color: vars.$color-primary-dark;
+
+  mat-icon {
+    color: vars.$color-primary;
+    flex-shrink: 0;
+  }
+}
+
+section {
+  margin-bottom: vars.$space-5;
+}
+
+h3 {
+  margin: 0 0 vars.$space-3;
+  font-size: 1rem;
+  font-weight: vars.$font-weight-medium;
+  padding-bottom: vars.$space-1;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: vars.$space-2 vars.$space-4;
+}
+
+// Fármaco, unidades y motivo van siempre en la misma línea.
+.campos-tres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: vars.$space-2 vars.$space-4;
+
+  @media (max-width: vars.$bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+// Los nombres necesitan mas sitio que el resto de campos.
+.ancho-doble {
+  grid-column: span 2;
+
+  @media (max-width: vars.$bp-sm) {
+    grid-column: span 1;
+  }
+}
+
+.ancho-completo {
+  width: 100%;
+}
+
+.nota {
+  margin: 0 0 vars.$space-3;
+  font-size: vars.$font-size-sm;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: vars.$space-2;
+  padding-top: vars.$space-3;
+  border-top: 1px solid var(--mat-sys-outline-variant);
+}

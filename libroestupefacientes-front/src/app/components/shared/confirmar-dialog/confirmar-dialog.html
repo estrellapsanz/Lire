@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>{{ datos.titulo }}</h2>
+
+@if (datos.mensaje) {
+  <mat-dialog-content>
+    <p>{{ datos.mensaje }}</p>
+  </mat-dialog-content>
+}
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>{{ datos.textoCancelar ?? 'Cancelar' }}</button>
+  <button mat-flat-button color="primary" [mat-dialog-close]="true">
+    {{ datos.textoConfirmar ?? 'Sí' }}
+  </button>
+</mat-dialog-actions>

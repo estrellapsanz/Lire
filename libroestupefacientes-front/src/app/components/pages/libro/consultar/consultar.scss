@@ -1,0 +1,88 @@
+// =============================================================================
+// consultar.scss — libro de contabilidad
+// =============================================================================
+@use '../../../../../styles/variables' as vars;
+
+:host {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pagina {
+  padding: vars.$space-4;
+}
+
+mat-card {
+  padding: vars.$space-4;
+}
+
+h2 {
+  margin: 0 0 vars.$space-4;
+}
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: vars.$space-4;
+  margin-bottom: vars.$space-3;
+}
+
+.selector-farmaco {
+  flex: 0 1 260px;
+}
+
+.saldo-resumen {
+  margin: 0 0 vars.$space-3;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// ── Tabla ─────────────────────────────────────────────────────────────────────
+// Se ajusta al ancho disponible: sin desplazamiento horizontal.
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding-right: vars.$space-2;
+  vertical-align: top;
+}
+
+.col-fecha {
+  width: 9%;
+}
+
+.col-referencia {
+  width: 17%;
+}
+
+// Entrada, salida y saldo: números a la derecha.
+.col-numero {
+  width: 8%;
+  text-align: right;
+}
+
+.col-destinatario {
+  width: 14%;
+}
+
+.col-prescriptor {
+  width: 12%;
+}
+
+// La única columna que puede ocupar varias líneas.
+.col-observaciones {
+  width: 24%;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.vacio {
+  margin: vars.$space-5 0;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}

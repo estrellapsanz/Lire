@@ -1,0 +1,5 @@
+@use '../../../../styles/variables' as vars;
+
+h2 {
+  margin-bottom: vars.$space-2;
+}

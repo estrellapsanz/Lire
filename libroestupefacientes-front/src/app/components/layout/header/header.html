@@ -1,0 +1,21 @@
+<mat-toolbar>
+  <div class="logo-brand">
+    <div class="brand-logos">
+      <img [src]="logoUrl" alt="Logo Emergencias Madrid" />
+      <img class="samur-logo" src="images/samur.png" alt="SAMUR" />
+      <span class="title">Libro de estupefacientes</span>
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+  @if (loginService.identificado()) {
+    <span class="usuario">{{ userName() }}</span>
+    <button mat-icon-button class="btn-logout" (click)="desconectar()" aria-label="Desconectar">
+      <mat-icon>logout</mat-icon>
+    </button>
+    <button mat-icon-button class="btn-hamburger" (click)="toggleSidenav()" aria-label="Menú">
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
+</mat-toolbar>

@@ -1,0 +1,62 @@
+// =============================================================================
+// _variables.scss
+// =============================================================================
+// Fuente única de verdad para tokens de diseño.
+// Importar con: @use 'styles/variables' as vars;
+// =============================================================================
+
+// ── Paleta corporativa ────────────────────────────────────────────────────────
+$color-primary: #0055a0; // Azul corporativo principal
+$color-primary-dark: #1a3060; // Variante oscura (hover, active)
+$color-primary-light: #4d70b3; // Variante clara (backgrounds sutiles)
+$color-accent: #e8eef7; // Azul muy claro para superficies
+$color-warn: #d32f2f; // Rojo para errores
+$color-exito: #2e7d32; // Verde para avisos de operación correcta
+
+// ── Superficies y fondos ──────────────────────────────────────────────────────
+$color-surface: #ffffff;
+$color-surface-alt: #f4f7fc; // Fondo alternativo (cards, inputs)
+$color-background: #f4f7fc;
+$color-on-surface: #1a1a2e; // Texto sobre superficie clara
+$color-login-bg: #dde6f4; // Azul corporativo muy claro para el fondo del login
+
+// ── Tipografía ────────────────────────────────────────────────────────────────
+$font-family-base: 'DM Sans', sans-serif;
+$font-size-base: 16px;
+$font-size-sm: 14px;
+$font-size-xs: 12px;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+// ── Espaciado (basado en múltiplos de 8px) ────────────────────────────────────
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-7: 48px;
+$space-8: 64px;
+
+// Margen lateral del contenido hasta el borde de las tarjetas de la columna derecha.
+// La fecha del header lo usa para quedar alineada con esas tarjetas.
+$dashboard-card-inset: $space-4 + $space-3;
+
+// ── Breakpoints ───────────────────────────────────────────────────────────────
+$bp-sm: 600px;
+$bp-md: 960px;
+$bp-lg: 1280px;
+$bp-xl: 1920px;
+$container-max-width: 1280px;
+
+// ── Bordes y sombras ──────────────────────────────────────────────────────────
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 16px;
+
+// ── Header / Footer ───────────────────────────────────────────────────────────
+$header-height: 64px;
+$sidenav-width: 240px;
+$footer-height: 36px;

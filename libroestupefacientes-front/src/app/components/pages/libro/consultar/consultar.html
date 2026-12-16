@@ -1,0 +1,86 @@
+<div class="pagina">
+  <mat-card>
+    <h2>Libro de contabilidad de estupefacientes de Farmacia</h2>
+
+    <div class="cabecera">
+      <mat-form-field appearance="outline" class="selector-farmaco">
+        <mat-label>Fármaco</mat-label>
+        <mat-select [formControl]="farmaco">
+          @for (opcion of farmacos; track opcion.valor) {
+            <mat-option [value]="opcion.valor">{{ opcion.etiqueta }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <p class="saldo-resumen">
+        Saldo inicial: <strong>{{ saldoInicial }}</strong> ·
+        Saldo actual de {{ etiquetaFarmacoActual }}: <strong>{{ saldoActual }}</strong>
+      </p>
+    </div>
+
+    <table mat-table [dataSource]="lineas()" class="mat-elevation-z1">
+      <ng-container matColumnDef="fecha">
+        <th mat-header-cell *matHeaderCellDef class="col-fecha">Fecha</th>
+        <td mat-cell *matCellDef="let linea" class="col-fecha">
+          {{ linea.fecha | date: 'dd/MM/yyyy' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="referencia">
+        <th mat-header-cell *matHeaderCellDef class="col-referencia">
+          Nº receta oficial / Orden de dispensación
+        </th>
+        <td mat-cell *matCellDef="let linea" class="col-referencia">{{ linea.referencia }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="entrada">
+        <th mat-header-cell *matHeaderCellDef class="col-numero">Entrada</th>
+        <td mat-cell *matCellDef="let linea" class="col-numero">
+          {{ linea.tipo === 'ENTRADA' ? linea.unidades : '' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="salida">
+        <th mat-header-cell *matHeaderCellDef class="col-numero">Salida</th>
+        <td mat-cell *matCellDef="let linea" class="col-numero">
+          {{ linea.tipo === 'SALIDA' ? linea.unidades : '' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="destinatario">
+        <th mat-header-cell *matHeaderCellDef class="col-destinatario">Destinatario</th>
+        <td mat-cell *matCellDef="let linea" class="col-destinatario">
+          {{ linea.destinatario || '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="prescriptor">
+        <th mat-header-cell *matHeaderCellDef class="col-prescriptor">Prescriptor</th>
+        <td mat-cell *matCellDef="let linea" class="col-prescriptor">
+          {{ linea.prescriptor || '—' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="observaciones">
+        <th mat-header-cell *matHeaderCellDef class="col-observaciones">Observaciones</th>
+        <td mat-cell *matCellDef="let linea" class="col-observaciones">
+          {{ linea.observaciones || '' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="saldo">
+        <th mat-header-cell *matHeaderCellDef class="col-numero">Saldo</th>
+        <td mat-cell *matCellDef="let linea" class="col-numero">
+          <strong>{{ linea.saldo }}</strong>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+      <tr mat-row *matRowDef="let linea; columns: columnas"></tr>
+    </table>
+
+    @if (!lineas().length) {
+      <p class="vacio">No hay movimientos registrados para este fármaco.</p>
+    }
+  </mat-card>
+</div>

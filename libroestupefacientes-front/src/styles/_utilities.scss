@@ -1,0 +1,80 @@
+// =============================================================================
+// _utilities.scss
+// =============================================================================
+// Ajustes globales sobre componentes de Angular Material y helpers varios.
+// Evitar !important siempre que sea posible; preferir specificity correcta.
+// =============================================================================
+
+@use '@angular/material' as mat;
+@use 'variables' as vars;
+
+.hidden {
+  display: none !important;
+}
+.invisible {
+  visibility: hidden;
+}
+
+.rounded-sm {
+  border-radius: vars.$border-radius-sm;
+}
+.rounded-md {
+  border-radius: vars.$border-radius-md;
+}
+.rounded-lg {
+  border-radius: vars.$border-radius-lg;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.shadow-sm {
+  @include mat.elevation(1);
+}
+.shadow-md {
+  @include mat.elevation(4);
+}
+.shadow-lg {
+  @include mat.elevation(8);
+}
+
+.error-message {
+  color: var(--mat-sys-error);
+  font-size: 14px;
+  margin-top: vars.$space-2;
+}
+
+.full-height {
+  height: 100%;
+}
+.full-viewport {
+  min-height: 100vh;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+// ── Toasts ────────────────────────────────────────────────────────────────────
+// El snackbar se pinta en un overlay fuera del componente, así que su estilo
+// tiene que ser global. Se aplican con panelClass: 'toast-exito' / 'toast-error'.
+// Material 21 usa los tokens --mat-snack-bar-*, no los antiguos --mdc-snackbar-*.
+.toast-exito,
+.toast-error {
+  --mat-snack-bar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
+}
+
+.toast-exito {
+  --mat-snack-bar-container-color: #{vars.$color-exito};
+}
+
+.toast-error {
+  --mat-snack-bar-container-color: #{vars.$color-warn};
+}

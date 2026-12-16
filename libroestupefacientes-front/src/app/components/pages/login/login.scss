@@ -1,0 +1,154 @@
+// =============================================================================
+// login.scss
+// =============================================================================
+@use '@angular/material' as mat;
+@use '../../../../styles/variables' as vars;
+
+:host {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.login-container {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden; // nunca scroll: la tarjeta se adapta
+  padding: vars.$space-6 vars.$space-4;
+
+  // Portátiles de poca altura (~768px): reduce el espaciado vertical
+  @media (max-height: 800px) {
+    padding: vars.$space-3 vars.$space-4;
+  }
+}
+
+mat-card {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  padding: vars.$space-7;
+  display: flex;
+  flex-direction: column;
+  border-radius: vars.$border-radius-lg !important;
+  @include mat.elevation(8);
+  background-color: var(--mat-sys-surface) !important;
+
+  // Móvil
+  @media (max-width: vars.$bp-sm) {
+    padding: vars.$space-5;
+    max-width: 100%;
+    border-radius: vars.$border-radius-md !important;
+  }
+
+  // Pantallas de poca altura: compacta el padding vertical
+  @media (max-height: 800px) {
+    padding: vars.$space-5 vars.$space-6;
+  }
+}
+
+mat-form-field {
+  width: 100%;
+
+  mat-icon {
+    color: var(--mat-sys-primary);
+  }
+}
+
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: vars.$space-3;
+  margin-bottom: vars.$space-6;
+
+  @media (max-height: 800px) {
+    gap: vars.$space-2;
+    margin-bottom: vars.$space-4;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--mat-sys-primary);
+    text-align: center;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+}
+
+.login-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .samur-logo {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+
+    @media (max-height: 800px) {
+      width: 88px;
+    }
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$space-2;
+}
+
+button[type='submit'] {
+  width: 100%;
+  height: 44px;
+  margin-top: vars.$space-3;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+}
+
+.error-msg {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mat-sys-error);
+}
+
+hr {
+  margin: vars.$space-5 0 vars.$space-4;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+
+  @media (max-height: 800px) {
+    margin: vars.$space-3 0 vars.$space-2;
+  }
+}
+
+.notice {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: vars.$space-4;
+  color: var(--mat-sys-primary);
+
+  span {
+    font-size: 14px;
+    opacity: 0.6;
+  }
+}

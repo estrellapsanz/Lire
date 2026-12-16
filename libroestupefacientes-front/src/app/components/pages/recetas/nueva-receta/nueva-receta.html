@@ -1,0 +1,171 @@
+<div class="pagina">
+  <mat-card>
+    <h2>Nueva receta estupefacientes</h2>
+
+    <div class="aviso">
+      <mat-icon>info</mat-icon>
+      <span>Complete este formulario únicamente si no existe historia clínica asociada.</span>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="firmar()">
+      <!-- Datos de la receta -->
+      <section>
+        <h3>Datos de la receta</h3>
+        <div class="campos">
+          <mat-form-field appearance="outline">
+            <mat-label>Nº de receta</mat-label>
+            <input matInput formControlName="numero" />
+            <mat-hint>Correlativo automático</mat-hint>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha</mat-label>
+            <input matInput [matDatepicker]="picker" [max]="hoy" formControlName="fecha" />
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (form.get('fecha')?.hasError('required')) {
+              <mat-error>La fecha es obligatoria</mat-error>
+            }
+            @if (form.get('fecha')?.hasError('matDatepickerMax')) {
+              <mat-error>No se puede elegir una fecha posterior a hoy</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Equipo</mat-label>
+            <input matInput formControlName="equipo" />
+            <mat-error>El equipo es obligatorio</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Unidad</mat-label>
+            <input matInput formControlName="unidad" />
+            <mat-error>La unidad es obligatoria</mat-error>
+          </mat-form-field>
+        </div>
+      </section>
+
+      <!-- Medicamento -->
+      <section>
+        <h3>Medicamento</h3>
+        <div class="campos-tres">
+          <mat-form-field appearance="outline">
+            <mat-label>Fármaco</mat-label>
+            <mat-select formControlName="farmaco">
+              @for (opcion of farmacos; track opcion.valor) {
+                <mat-option [value]="opcion.valor">{{ opcion.etiqueta }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>El fármaco es obligatorio</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Unidades suministradas</mat-label>
+            <input matInput type="number" min="1" formControlName="unidadesSuministradas" />
+            <mat-error>Indique al menos una unidad</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Motivo</mat-label>
+            <mat-select formControlName="motivo">
+              @for (opcion of motivos; track opcion.valor) {
+                <mat-option [value]="opcion.valor">{{ opcion.etiqueta }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>El motivo es obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-checkbox formControlName="desdeUnidadFostrot">
+          Suministrado desde la Unidad Fostrot
+        </mat-checkbox>
+      </section>
+
+      <!-- Paciente: solo cuando el estupefaciente se ha suministrado -->
+      <section>
+        <h3>Paciente</h3>
+        @if (hayPaciente) {
+          <div class="campos">
+            <mat-form-field appearance="outline" class="ancho-doble">
+              <mat-label>Nombre del paciente</mat-label>
+              <input matInput formControlName="pacienteNombre" />
+              <mat-error>El nombre del paciente es obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de documento</mat-label>
+              <mat-select formControlName="tipoDocumento">
+                @for (opcion of tiposDocumento; track opcion.valor) {
+                  <mat-option [value]="opcion.valor">{{ opcion.etiqueta }}</mat-option>
+                }
+              </mat-select>
+              <mat-error>El tipo de documento es obligatorio</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>DNI/Documento</mat-label>
+              <input matInput formControlName="pacienteDocumento" />
+              @if (form.get('pacienteDocumento')?.hasError('required')) {
+                <mat-error>El documento del paciente es obligatorio</mat-error>
+              }
+              @if (form.get('pacienteDocumento')?.hasError('dni')) {
+                <mat-error>El DNI no es válido: 8 dígitos y la letra de control</mat-error>
+              }
+              @if (form.get('pacienteDocumento')?.hasError('nie')) {
+                <mat-error>El NIE no es válido: X, Y o Z, 7 dígitos y la letra de control</mat-error>
+              }
+              @if (form.get('pacienteDocumento')?.hasError('pasaporte')) {
+                <mat-error>El pasaporte debe tener entre 6 y 9 caracteres alfanuméricos</mat-error>
+              }
+            </mat-form-field>
+          </div>
+        } @else {
+          <p class="nota">
+            Los datos del paciente solo se registran cuando el motivo es «Suministrado».
+          </p>
+        }
+      </section>
+
+      <!-- Colegiado -->
+      <section>
+        <h3>Colegiado responsable</h3>
+        <div class="campos">
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo</mat-label>
+            <mat-select formControlName="tipoColegiado">
+              @for (opcion of tiposColegiado; track opcion.valor) {
+                <mat-option [value]="opcion.valor">{{ opcion.etiqueta }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="ancho-doble">
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="colegiadoNombre" />
+            <mat-error>El nombre del colegiado es obligatorio</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Nº de colegiado</mat-label>
+            <input matInput formControlName="numeroColegiado" />
+            <mat-error>El número de colegiado es obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+      </section>
+
+      <!-- Observaciones -->
+      <section>
+        <h3>Observaciones</h3>
+        <mat-form-field appearance="outline" class="ancho-completo">
+          <mat-label>Observaciones del facultativo</mat-label>
+          <textarea matInput rows="3" formControlName="observaciones"></textarea>
+        </mat-form-field>
+      </section>
+
+      <div class="acciones">
+        <button mat-button type="button" (click)="limpiar()">Limpiar</button>
+        <button mat-flat-button color="primary" type="submit">Firmar</button>
+      </div>
+    </form>
+  </mat-card>
+</div>

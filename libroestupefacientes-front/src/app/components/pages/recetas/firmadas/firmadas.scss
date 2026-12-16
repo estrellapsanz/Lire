@@ -1,0 +1,62 @@
+// =============================================================================
+// firmadas.scss
+// =============================================================================
+@use '../../../../../styles/variables' as vars;
+
+:host {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pagina {
+  padding: vars.$space-4;
+}
+
+mat-card {
+  padding: vars.$space-4;
+}
+
+h2 {
+  margin: 0 0 vars.$space-4;
+}
+
+// ── Filtros ───────────────────────────────────────────────────────────────────
+.filtros-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: vars.$space-3;
+
+  mat-form-field {
+    flex: 1 1 180px;
+    min-width: 150px;
+  }
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: vars.$space-4;
+}
+
+// ── Tabla ─────────────────────────────────────────────────────────────────────
+// Se ajusta al ancho disponible: sin desplazamiento horizontal.
+table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+th,
+td {
+  padding-right: vars.$space-2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vacio {
+  margin: vars.$space-5 0;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}

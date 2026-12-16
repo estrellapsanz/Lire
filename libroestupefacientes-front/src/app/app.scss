@@ -1,0 +1,134 @@
+// =============================================================================
+// app.scss
+// =============================================================================
+@use '../styles/variables' as vars;
+
+mat-sidenav-container {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+mat-sidenav-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+// ── Layout principal: sidenav lateral + área de contenido ────────────────────
+.content-layout {
+  display: flex;
+  flex: 1 1 auto;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background-color: var(--mat-sys-surface-container-lowest);
+}
+
+// Login (no logueado): main es hijo directo de mat-sidenav-content.
+// Sin padding para que la tarjeta se vea completa y centrada.
+mat-sidenav-content > main {
+  padding: 0;
+}
+
+// ── En móvil: pantalla completa para el contenido ────────────────────────────
+@media (max-width: 959px) {
+  app-navbar,
+  app-sidenav {
+    display: none;
+  }
+}
+
+// ── Cajón móvil ───────────────────────────────────────────────────────────────
+.mobile-drawer {
+  width: 280px;
+  background-color: var(--mat-sys-surface);
+
+  // Columna: cabecera, lista (con scroll) y, abajo del todo, "Desconectar".
+  ::ng-deep .mat-drawer-inner-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .drawer-footer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: vars.$space-3 vars.$space-4 vars.$space-3 vars.$space-5;
+    background-color: var(--mat-sys-primary);
+    color: var(--mat-sys-on-primary);
+    height: vars.$header-height;
+    flex-shrink: 0;
+
+    .drawer-header-start {
+      display: flex;
+      align-items: center;
+      gap: vars.$space-2;
+
+      button[mat-icon-button] {
+        color: var(--mat-sys-on-primary);
+      }
+
+      span {
+        font-size: 1.1rem;
+        font-weight: vars.$font-weight-medium;
+      }
+    }
+
+    button[mat-icon-button] {
+      color: var(--mat-sys-on-primary);
+    }
+  }
+
+  mat-nav-list {
+    padding: vars.$space-2 0;
+    overflow-y: auto;
+
+    a[mat-list-item] {
+      height: auto;
+      min-height: 48px;
+      color: var(--mat-sys-on-surface);
+      text-decoration: none;
+    }
+
+    // Permite texto largo sin truncar en el drawer móvil
+    ::ng-deep .mdc-list-item__primary-text {
+      white-space: normal !important;
+      line-height: 1.4;
+    }
+  }
+
+  .drawer-empty {
+    padding: 24px 16px;
+    color: var(--mat-sys-on-surface-variant);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+}

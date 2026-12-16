@@ -1,0 +1,120 @@
+// =============================================================================
+// header.scss
+// =============================================================================
+@use '@angular/material' as mat;
+@use '../../../../styles/variables' as vars;
+
+mat-toolbar {
+  height: vars.$header-height;
+  flex-shrink: 0;
+  gap: vars.$space-2;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+  // Margen derecho alineado con el del contenido.
+  padding-right: vars.$dashboard-card-inset;
+  @include mat.elevation(2);
+  z-index: 200;
+
+  --mat-icon-button-icon-color: var(--mat-sys-on-primary);
+  --mat-icon-color: var(--mat-sys-on-primary);
+
+  mat-icon,
+  button[mat-icon-button] {
+    color: var(--mat-sys-on-primary);
+  }
+}
+
+.logo-brand {
+  min-width: 0;
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: vars.$space-2;
+
+  img {
+    height: 36px;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  // samur.png visible en todos los formatos
+  .samur-logo {
+    display: block;
+  }
+
+  @media (max-width: vars.$bp-sm) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+
+    img {
+      height: 26px;
+    }
+  }
+}
+
+.brand-logos {
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: vars.$space-2;
+
+  @media (max-width: vars.$bp-sm) {
+    padding-top: 1rem;
+  }
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+
+  @media (max-width: vars.$bp-sm) {
+    font-size: 0.75rem;
+    padding-left: 1rem;
+  }
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.btn-hamburger {
+  display: none;
+
+  // Aparece cuando se oculta el menú de escritorio (≤959px).
+  @media (max-width: vars.$bp-md) {
+    display: inline-flex;
+  }
+}
+
+// En movil/tablet "Desconectar" va al final del menu hamburguesa.
+.btn-logout {
+  @media (max-width: vars.$bp-md) {
+    display: none;
+  }
+}
+
+.usuario {
+  margin: 0 8px 0 16px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+
+  // En movil no hay sitio: el nombre se omite para que sigan visibles desconectar y el menu.
+  @media (max-width: vars.$bp-sm) {
+    display: none;
+  }
+}
+
+// Los botones nunca se encogen ni se salen de la cabecera.
+button[mat-icon-button] {
+  flex-shrink: 0;
+}

@@ -1,0 +1,12 @@
+<nav class="top-nav">
+  @for (section of menuService.sections; track section.id) {
+    <button
+      mat-button
+      class="nav-item"
+      [class.active]="menuService.activeSection() === section.id"
+      (click)="menuService.setSection(section.id)"
+    >
+      {{ section.label }}
+    </button>
+  }
+</nav>

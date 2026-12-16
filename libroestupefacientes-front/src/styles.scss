@@ -1,0 +1,31 @@
+// =============================================================================
+// styles.scss — Punto de entrada global
+// =============================================================================
+// Orden de importación:
+//   1. Tema Material (genera variables CSS de M3)
+//   2. Variables propias (tokens de diseño)
+//   3. Tipografía
+//   4. Layout
+//   5. Utilidades
+// =============================================================================
+
+@use 'custom-theme'; // Tema M3 + tokens CSS corporativos
+@use 'styles/variables'; // Tokens de diseño (solo variables Sass)
+@use 'styles/typography'; // Escala tipográfica
+@use 'styles/layout'; // Estructura de página y grid
+@use 'styles/utilities'; // Clases helper y ajustes sobre Material
+
+// ── Reset ─────────────────────────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  height: 100%;
+  overflow: hidden; // el scroll nunca ocurre en html
+}
+body {
+  height: 100%;
+  overflow: hidden; // ni en body
+}

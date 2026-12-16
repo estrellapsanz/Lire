@@ -1,0 +1,48 @@
+<div class="login-container">
+  @if (!loginService.loading()) {
+    <mat-card>
+      <!-- Cabecera -->
+      <div class="login-header">
+        <div class="login-icon">
+          <img src="images/samur.png" alt="SAMUR" class="samur-logo" />
+        </div>
+        <h2>Libro de estupefacientes</h2>
+        <p>Ayuntamiento de Madrid · Emergencias</p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+        <mat-form-field appearance="outline">
+          <mat-label>Usuario</mat-label>
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <input matInput formControlName="shortName" autocomplete="username" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contraseña</mat-label>
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <input
+            matInput
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+        </mat-form-field>
+
+        <button mat-flat-button color="primary" type="submit">Iniciar sesión</button>
+
+        @if (loginService.error()) {
+          <p class="error-msg">{{ loginService.mensajeError }}</p>
+        }
+      </form>
+
+      <hr />
+      <p class="notice">Sistema de acceso restringido</p>
+    </mat-card>
+  } @else {
+    <div class="loading">
+      <mat-spinner></mat-spinner>
+      <span>Iniciando sesión…</span>
+    </div>
+  }
+</div>

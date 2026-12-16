@@ -1,0 +1,74 @@
+<div class="app-shell">
+  <app-header (menuToggled)="onMenuToggled()"></app-header>
+
+  <mat-sidenav-container>
+    <!-- Cajón móvil (hamburguesa) — dos niveles: secciones → ítems -->
+    <mat-sidenav #sidenav mode="over" position="end" class="mobile-drawer" (closed)="onDrawerClosed()">
+      <div class="drawer-header">
+        <div class="drawer-header-start">
+          @if (drawerView === 'items') {
+            <button mat-icon-button (click)="drawerView = 'sections'" aria-label="Volver">
+              <mat-icon>arrow_back</mat-icon>
+            </button>
+          }
+          <span>{{ drawerView === 'items' ? activeSectionLabel() : 'Menú' }}</span>
+        </div>
+        <button mat-icon-button (click)="sidenav.close()" aria-label="Cerrar menú">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        @if (drawerView === 'sections') {
+          <mat-nav-list>
+            @for (section of menuService.sections; track section.id) {
+              <a mat-list-item (click)="selectMobileSection(section.id)">
+                <mat-icon matListItemIcon>{{ section.icon }}</mat-icon>
+                <span matListItemTitle>{{ section.label }}</span>
+              </a>
+            }
+          </mat-nav-list>
+        } @else {
+          <mat-nav-list>
+            @for (item of menuService.currentItems(); track item.id) {
+              <a mat-list-item [routerLink]="item.url" (click)="sidenav.close()">
+                <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+                <span matListItemTitle>{{ item.label }}</span>
+              </a>
+            } @empty {
+              <p class="drawer-empty">Sin elementos en esta sección</p>
+            }
+          </mat-nav-list>
+        }
+      </div>
+
+      <div class="drawer-footer">
+        <mat-nav-list>
+          <a mat-list-item (click)="desconectar()">
+            <mat-icon matListItemIcon>logout</mat-icon>
+            <span matListItemTitle>Desconectar</span>
+          </a>
+        </mat-nav-list>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+      @if (isLoggedIn()) {
+        <app-navbar></app-navbar>
+        <div class="content-layout">
+          <app-sidenav></app-sidenav>
+          <div class="main-area">
+            <main>
+              <router-outlet />
+            </main>
+          </div>
+        </div>
+      } @else {
+        <main>
+          <router-outlet />
+        </main>
+      }
+      <app-footer></app-footer>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
